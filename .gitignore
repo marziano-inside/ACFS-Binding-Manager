@@ -1,0 +1,16 @@
+# Local build / runtime data
+build/
+bin/
+obj/
+.vs/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.log
+*.tmp
+*.backup-*
+*.start
+Settings.xml
+*.binds
+!tests/fixtures/*.binds

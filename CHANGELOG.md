@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.7.2
+- Activate named local presets on Save / Save as and manually.
+- Read actual next-launch selection; show mixed or missing presets.
+- Verify selection file, preserve exact LF format, protect previous selection with backup.
+- Updated multilingual guide.
+
+## 0.7.1
+- Navigate from Bind Finder results to the relevant command and assignment slot.
+
+## 0.7.0
+- Bind Finder for buttons, keyboards, axes and modifiers, with contexts.
+- ACFS branding and resizable navigation panel.
+
+## 0.6.x
+- Multi-installation discovery and separate Live/Legacy profile selection.
+- Italian default, English and German UI, custom backups and preset naming.
+- Orange theme and Marziano Mode.
+
+## Earlier prototypes
+- DirectInput monitoring, structured control editor, immediate input capture, live analog preview, conflict reporting and merge of empty bindings.
+
+This repository starts at 0.7.2; earlier entries summarize completed local development rather than imported Git history.

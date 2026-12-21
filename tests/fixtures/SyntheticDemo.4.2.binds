@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root PresetName="SyntheticDemo" MajorVersion="4" MinorVersion="2">
+  <KeyboardLayout>en-US</KeyboardLayout>
+  <CycleNextPanel><Primary Device="Keyboard" Key="Key_E"/><Secondary Device="{NoDevice}" Key=""/></CycleNextPanel>
+  <CyclePreviousPanel><Primary Device="Keyboard" Key="Key_Q"/><Secondary Device="{NoDevice}" Key=""/></CyclePreviousPanel>
+  <UI_Select><Primary Device="DEMO0001" Key="Joy_7"/><Secondary Device="Keyboard" Key="Key_Return"/></UI_Select>
+  <PrimaryFire><Primary Device="DEMO0001" Key="Joy_7"/><Secondary Device="{NoDevice}" Key=""/></PrimaryFire>
+  <YawAxisRaw><Binding Device="DEMO0001" Key="Joy_XAxis"/><Inverted Value="0"/><Deadzone Value="0.20000000"/></YawAxisRaw>
+  <SAAThirdPersonYawLeftButton><Primary Device="{NoDevice}" Key=""/><Secondary Device="{NoDevice}" Key=""/></SAAThirdPersonYawLeftButton>
+</Root>

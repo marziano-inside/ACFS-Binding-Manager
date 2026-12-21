@@ -4,7 +4,7 @@
 
 **An independent Windows bindings editor for Elite Dangerous.**
 
-[Italiano](docs/README.it.md) � [Deutsch](docs/README.de.md) � [Quick guide (IT/EN/DE)](docs/ACFS-Binding-Manager-0.7.2-Manual-IT-EN-DE.pdf)
+[Italiano](docs/README.it.md) · [Deutsch](docs/README.de.md) · [Quick guide (IT/EN/DE)](docs/ACFS-Binding-Manager-0.7.2-Manual-IT-EN-DE.pdf)
 
 ACFS Binding Manager edits game binding profiles directly, helping pilots manage input assignments beyond the limitations of the in-game editor.
 
@@ -45,4 +45,3 @@ The executable is written to `build/`. Portable automated tests use synthetic fi
 Initial private repository baseline: **0.7.2**. See [CHANGELOG](CHANGELOG.md). Report bugs and ideas using Issues. No distribution license has been selected yet; do not redistribute source, binaries or graphic resources without permission.
 
 Independent community project, not affiliated with Frontier Developments. Elite Dangerous is the property of its respective rights holders.
-
