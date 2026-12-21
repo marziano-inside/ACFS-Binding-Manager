@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 ACFS Binding Manager contributors
+using System.Reflection;
 [assembly: AssemblyTitle("ACFS Binding Manager")]
 [assembly: AssemblyProduct("ACFS Binding Manager")]
 [assembly: AssemblyDescription("Independent Elite Dangerous bindings editor")]

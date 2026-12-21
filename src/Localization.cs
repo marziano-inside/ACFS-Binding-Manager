@@ -1,8 +1,12 @@
-﻿using System; using System.Collections.Generic; using System.Linq;
+﻿// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 ACFS Binding Manager contributors
+using System; using System.Collections.Generic; using System.Linq;
 namespace EliteBindingManager {
  public static class L {
  public static string Language="it";
  static readonly Dictionary<string,string[]> Map=new Dictionary<string,string[]>{
+{"License and credits",new[]{"Licenza e crediti","Lizenz und Hinweise"}},
+{"Software without warranty to the extent permitted by law. ACFS branding and third-party material are excluded from the GPL. Manual text: CC BY-SA 4.0; see NOTICE.md.",new[]{"Software senza garanzia nei limiti di legge. Identità ACFS e materiali di terzi esclusi dalla GPL. Testo del manuale CC BY-SA 4.0; vedi NOTICE.md.","Software ohne Gewährleistung im gesetzlich zulässigen Rahmen. ACFS-Identität und Drittmaterial sind von der GPL ausgenommen. Anleitungstext CC BY-SA 4.0; siehe NOTICE.md."}},
 {"Legacy selection file updated.",new[]{"File di selezione Legacy aggiornato.","Legacy-Auswahldatei aktualisiert."}},
 {"Selection file updated for all four Live categories.",new[]{"File di selezione aggiornato per tutte e quattro le categorie Live.","Auswahldatei für alle vier Live-Kategorien aktualisiert."}},
 

@@ -1,3 +1,3 @@
 # Graphic resources
 
-ACFS branding assets supplied for this project. Distribution rights and licensing must be confirmed before making the repository public.
+Optional ACFS branding assets, separate from the GPL-licensed software. Rights in ACFS-owned branding are reserved; third-party rights are unaffected. See [NOTICE](../NOTICE.md). Confirm permission to distribute each image before making the repository public. Build with `-NoBranding` for a neutral version.

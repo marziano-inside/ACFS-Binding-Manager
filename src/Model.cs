@@ -1,4 +1,6 @@
-﻿using System;
+﻿// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 ACFS Binding Manager contributors
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;

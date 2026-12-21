@@ -1,5 +1,6 @@
 # Local build / runtime data
 build/
+build-unbranded/
 bin/
 obj/
 .vs/

@@ -1,4 +1,6 @@
-﻿using System; using System.Collections.Generic; using System.Linq; using System.Xml;
+﻿// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 ACFS Binding Manager contributors
+using System; using System.Collections.Generic; using System.Linq; using System.Xml;
 namespace EliteBindingManager { public static class ControlCatalog {
 public static readonly string[] Groups={"General Controls","Ship Controls","SRV Controls","On Foot Controls"};
 public static readonly string[] Paths={

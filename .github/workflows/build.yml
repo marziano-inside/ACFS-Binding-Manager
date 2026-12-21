@@ -15,9 +15,15 @@ jobs:
       - name: Compile x64 and run portable tests
         shell: powershell
         run: .\Build.ps1 -Test
+      - name: Verify unbranded build
+        shell: powershell
+        run: .\Build.ps1 -NoBranding -Test
       - uses: actions/upload-artifact@v4
         with:
           name: ACFS-Binding-Manager-Windows-x64
           path: |
             build/ACFSBindingManager.exe
+            build/assets/
+            build/LICENSE
+            build/NOTICE.md
             docs/ACFS-Binding-Manager-0.7.2-Manual-IT-EN-DE.pdf

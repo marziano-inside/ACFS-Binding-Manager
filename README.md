@@ -42,6 +42,12 @@ The executable is written to `build/`. Portable automated tests use synthetic fi
 
 ## Status
 
-Initial private repository baseline: **0.7.2**. See [CHANGELOG](CHANGELOG.md). Report bugs and ideas using Issues. No distribution license has been selected yet; do not redistribute source, binaries or graphic resources without permission.
+Initial private repository baseline: **0.7.2**. See [CHANGELOG](CHANGELOG.md). Report bugs and ideas using Issues. The software (code, build scripts, tests and executable) is licensed under [GPL-3.0-only](LICENSE). Original manual text is CC BY-SA 4.0. ACFS branding and third-party material are excluded; see [NOTICE](NOTICE.md). Run ` .\Build.ps1 -NoBranding -Test` to build and test without optional artwork.
 
 Independent community project, not affiliated with Frontier Developments. Elite Dangerous is the property of its respective rights holders.
+
+## About Alto Comando Flotta Stellare
+
+ACFS is an Italian Elite Dangerous squadron focused on playing together, helping new pilots and supporting its in-game faction, Flotta Stellare.
+
+[Website](https://flottastellare.it/) · [Discord](https://discord.gg/TQcbuT7z8D) · [Facebook](https://facebook.com/Altocomandoflottastellare) · [YouTube](https://www.youtube.com/@altocomandoflottastellare) · [Instagram](https://instagram.com/flottastellare) · [Telegram](https://t.me/flottastellare)

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.7.2
+- GPL-3.0-only licensing, license dialog and separate optional branding resources.
+- Original manual text CC BY-SA 4.0; separate branding notice.
 - Activate named local presets on Save / Save as and manually.
 - Read actual next-launch selection; show mixed or missing presets.
 - Verify selection file, preserve exact LF format, protect previous selection with backup.

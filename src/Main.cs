@@ -1,4 +1,6 @@
-﻿using System;
+﻿// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 ACFS Binding Manager contributors
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -32,9 +34,11 @@ namespace EliteBindingManager {
    var outer=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,BackColor=paper};outer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));outer.RowStyles.Add(new RowStyle(SizeType.Absolute,100));outer.RowStyles.Add(new RowStyle(SizeType.Absolute,54));outer.RowStyles.Add(new RowStyle(SizeType.Percent,100));outer.RowStyles.Add(new RowStyle(SizeType.Absolute,35)); Controls.Add(outer);
    var header=new Panel{Dock=DockStyle.Fill,BackColor=navy,Padding=new Padding(20,8,20,8)};
    var logo=new PictureBox{Location=new Point(12,5),Size=new Size(310,90),SizeMode=PictureBoxSizeMode.Zoom,Image=BrandImage("BrandLogo"),BackColor=Color.Black};header.Controls.Add(logo);
-   try{using(var st=System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("AppIcon"))if(st!=null)Icon=new Icon(st);}catch{}
+   if(logo.Image==null){logo.Visible=false;header.Controls.Add(new Label{Location=new Point(12,5),Size=new Size(310,90),Text="ELITE BINDINGS MANAGER",TextAlign=ContentAlignment.MiddleLeft,Font=new Font("Segoe UI",18,FontStyle.Bold),ForeColor=textColor});Text="Elite Bindings Manager 0.7.2";}
+   try{var iconPath=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"assets","app.ico");if(File.Exists(iconPath))Icon=new Icon(iconPath);}catch{}
    var headerButtons=new FlowLayoutPanel{Dock=DockStyle.Right,Width=235,FlowDirection=FlowDirection.RightToLeft,WrapContents=false,Padding=new Padding(8,24,8,0)};
    alienButton=new Button{Width=51,Height=51,Image=BrandImage("AlienIcon",46,46),FlatStyle=FlatStyle.Flat,BackColor=navy,Cursor=Cursors.Hand,AccessibleName="Marziano Mode",Margin=new Padding(4)};alienButton.FlatAppearance.BorderColor=teal;alienButton.Click+=delegate{try{settings.Marziano=!settings.Marziano;settings.Save();ApplyTheme();}catch(Exception e){Error(e);}};tip.SetToolTip(alienButton,"Marziano Mode");
+   if(alienButton.Image==null)alienButton.Text="M";
    headerButtons.Controls.Add(alienButton);headerButtons.Controls.Add(Btn(L.T("Options"),ShowOptions));header.Controls.Add(headerButtons);
 
    profileLabel.ForeColor=Color.FromArgb(170,194,177);profileLabel.Location=new Point(336,12);profileLabel.AutoSize=false;profileLabel.AutoEllipsis=true;profileLabel.Height=48;profileLabel.Text=L.T("No profile loaded");header.Controls.Add(profileLabel);
@@ -104,7 +108,16 @@ namespace EliteBindingManager {
   void OpenProfile(){if(!ConfirmDiscard())return;using(var d=new OpenFileDialog{Filter=L.T("Elite preset")+" (*.binds)|*.binds|"+L.T("All files")+"|*.*",InitialDirectory=Directory.Exists(bindingsFolder)?bindingsFolder:(schemes??""),CheckFileExists=true})if(d.ShowDialog(this)==DialogResult.OK)LoadProfile(d.FileName);}
   void NewBlank(){if(profile==null)return;if(MessageBox.Show(this,L.T("Create an empty profile in memory? All bindings will be cleared, other settings retained. The source file will not change."),L.T("New profile"),MessageBoxButtons.YesNo,MessageBoxIcon.Warning)!=DialogResult.Yes)return;foreach(var a in profile.Actions)foreach(var x in Profile.Slots(a))Profile.Set(x,"{NoDevice}","",new string[0]);profile.Root.SetAttribute("PresetName","NewPreset");dirty=true;RefreshRows();SetTitle();status.Text=L.T("Empty profile created in memory. Assign controls, then Save as.");}
   void SetTitle(){profileLabel.Text=profile==null?L.T("No profile loaded"):profile.Name+"  ·  v"+profile.Version+"  ·  "+profile.Actions.Count()+L.T(" controls")+(dirty?"  ·  "+L.T("MODIFIED"):"");profileLabel.Text+="\n"+(installation==null?L.T("No game installation selected"):installation.Store+" / "+installation.Product+(installations.Count>1?"  ·  "+L.T("Shared bindings"):""));tip.SetToolTip(profileLabel,(profile==null?"":profile.FilePath)+"\n"+(schemes??""));RefreshActivation();}
-  Image BrandImage(string key,int w=0,int h=0){using(var st=System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(key)){if(st==null)return null;using(var im=Image.FromStream(st))return w>0?new Bitmap(im,w,h):new Bitmap(im);}}
+  Image BrandImage(string key,int w=0,int h=0){try{var path=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"assets",key=="BrandLogo"?"logo.png":"alien.png");if(!File.Exists(path))return null;using(var im=Image.FromFile(path))return w>0?new Bitmap(im,w,h):new Bitmap(im);}catch{return null;}}
+  void ShowLicense(){
+   using(var dialog=new Form{Text=L.T("License and credits"),ClientSize=new Size(700,470),StartPosition=FormStartPosition.CenterParent,BackColor=surface,ForeColor=textColor,Font=Font,MinimizeBox=false}){
+    var layout=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(14),ColumnCount=1,RowCount=3};layout.RowStyles.Add(new RowStyle(SizeType.Absolute,100));layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,42));dialog.Controls.Add(layout);
+    layout.Controls.Add(new Label{Dock=DockStyle.Fill,Text="GNU GPL v3 (GPL-3.0-only)\n"+L.T("Software without warranty to the extent permitted by law. ACFS branding and third-party material are excluded from the GPL. Manual text: CC BY-SA 4.0; see NOTICE.md.")+"\nhttps://github.com/marziano-inside/ACFS-Binding-Manager"},0,0);
+    string license="https://www.gnu.org/licenses/gpl-3.0.html";using(var stream=System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("GPLLicense"))if(stream!=null)using(var reader=new StreamReader(stream))license=reader.ReadToEnd();
+    layout.Controls.Add(new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Text=license.Replace("\r\n","\n").Replace("\n","\r\n")},0,1);
+    var close=Btn(L.T("Close"),delegate{dialog.Close();},true);layout.Controls.Add(close,0,2);dialog.CancelButton=close;ApplyDark(dialog);dialog.ShowDialog(this);
+   }
+  }
   void RegisterLabels(Control root){foreach(Control c in root.Controls){if((c is Button||c is CheckBox||c is Label||c is TabPage)&&c!=profileLabel&&c!=activeLabel&&c!=status&&c!=summary&&c!=actionLabel&&c!=rawLabel&&c!=warning&&c!=deviceSummary&&c!=alienButton)staticLabels[c]=L.Original(c.Text,L.Language);RegisterLabels(c);}}
   void ApplyTheme(){teal=settings.Marziano?Color.FromArgb(139,214,129):Color.FromArgb(255,154,53);
    foreach(var b in staticLabels.Keys.OfType<Button>())if(b.Tag is bool&&(bool)b.Tag){b.BackColor=teal;b.FlatAppearance.BorderColor=teal;b.ForeColor=navy;}
@@ -131,7 +144,7 @@ namespace EliteBindingManager {
     var useDefault=new CheckBox{Text=L.T("Default (alongside the original file)"),Dock=DockStyle.Fill,Checked=string.IsNullOrEmpty(settings.BackupDirectory)};layout.Controls.Add(useDefault,0,4);useDefault.CheckedChanged+=delegate{folder.Enabled=browse.Enabled=!useDefault.Checked;};folder.Enabled=browse.Enabled=!useDefault.Checked;
     var active=new CheckBox{Text=L.T("Automatically activate preset when saving"),Dock=DockStyle.Fill,Checked=settings.ActivateNew};layout.Controls.Add(active,0,5);
     var actions=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.RightToLeft};layout.Controls.Add(actions,0,6);
-    var cancelButton=Btn(L.T("Cancel"),delegate{dialog.DialogResult=DialogResult.Cancel;dialog.Close();});var ok=Btn(L.T("Apply"),delegate{},true);actions.Controls.Add(cancelButton);actions.Controls.Add(ok);dialog.CancelButton=cancelButton;dialog.AcceptButton=ok;
+    var cancelButton=Btn(L.T("Cancel"),delegate{dialog.DialogResult=DialogResult.Cancel;dialog.Close();});var ok=Btn(L.T("Apply"),delegate{},true);actions.Controls.Add(cancelButton);actions.Controls.Add(ok);actions.Controls.Add(Btn(L.T("License and credits"),ShowLicense));dialog.CancelButton=cancelButton;dialog.AcceptButton=ok;
     ok.Click+=delegate{try{string directory=useDefault.Checked?"":folder.Text.Trim();if(!useDefault.Checked&&directory.Length==0){MessageBox.Show(dialog,L.T("Choose backup folder"),L.T("Options"));return;}if(directory.Length>0){directory=Path.GetFullPath(directory);Directory.CreateDirectory(directory);}
       string old=L.Language;var next=new AppSettings{Language=new[]{"it","en","de"}[language.SelectedIndex],BackupDirectory=directory,ActivateNew=active.Checked,Marziano=settings.Marziano,GameSchemes=settings.GameSchemes};next.Save();settings=next;L.Language=next.Language;dialog.DialogResult=DialogResult.OK;dialog.Close();Relocalize(old);ApplyTheme();status.Text=L.T("Settings saved.");}catch(Exception ex){MessageBox.Show(dialog,ex.Message,L.T("Options"));}};
     ApplyDark(dialog);dialog.ShowDialog(this);

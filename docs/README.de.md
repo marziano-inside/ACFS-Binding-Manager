@@ -18,4 +18,10 @@ Das Paket aus Releases herunterladen, entpacken und ACFSBindingManager.exe start
 
 ## Entwicklung
 
-` .\Build.ps1 -Test` erstellt das Programm und führt portable Tests mit synthetischen Daten aus. ` .\Build.ps1 -GuiTests` erfordert einen interaktiven Windows-Desktop. Fehler und Vorschläge über Issues melden; keine privaten Dateien hochladen. Lizenz noch offen. Unabhängiges Projekt, nicht mit Frontier Developments verbunden.
+` .\Build.ps1 -Test` erstellt das Programm und führt portable Tests mit synthetischen Daten aus. ` .\Build.ps1 -GuiTests` erfordert einen interaktiven Windows-Desktop. Fehler und Vorschläge über Issues melden; keine privaten Dateien hochladen. Software GPL-3.0-only ([Lizenztext](../LICENSE)); ursprünglicher Anleitungstext CC BY-SA 4.0. ACFS-Identität und Drittmaterial ausgenommen, siehe [NOTICE](../NOTICE.md). Neutraler Build: ` .\Build.ps1 -NoBranding -Test`. Unabhängiges Projekt, nicht mit Frontier Developments verbunden.
+
+## Über Alto Comando Flotta Stellare
+
+ACFS ist eine italienische Elite-Dangerous-Staffel, die gemeinsam spielt, neue Piloten unterstützt und die Spiel-Fraktion Flotta Stellare fördert.
+
+[Website](https://flottastellare.it/) · [Discord](https://discord.gg/TQcbuT7z8D) · [Facebook](https://facebook.com/Altocomandoflottastellare) · [YouTube](https://www.youtube.com/@altocomandoflottastellare) · [Instagram](https://instagram.com/flottastellare) · [Telegram](https://t.me/flottastellare)

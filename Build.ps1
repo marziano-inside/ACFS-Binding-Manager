@@ -1,18 +1,27 @@
-param([switch]$Test, [switch]$GuiTests)
+﻿# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) 2026 ACFS Binding Manager contributors
+param([switch]$Test, [switch]$GuiTests, [switch]$NoBranding)
 $ErrorActionPreference = 'Stop'
 $root=$PSScriptRoot
-$build=Join-Path $root 'build'
+$build=Join-Path $root $(if($NoBranding){'build-unbranded'}else{'build'})
 New-Item -ItemType Directory -Force $build | Out-Null
 $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (!(Test-Path -LiteralPath $csc)) { throw '.NET Framework 4.x C# compiler not found.' }
 $exe=Join-Path $build 'ACFSBindingManager.exe'
-$icon=Join-Path $root 'assets\app.ico'
-$logo=Join-Path $root 'assets\logo.png'
-$alien=Join-Path $root 'assets\alien.png'
+$license=Join-Path $root 'LICENSE'
 $refs=@('/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.Xml.dll','/r:System.Core.dll','/r:System.Web.Extensions.dll')
 $files=Get-ChildItem (Join-Path $root 'src') -Filter '*.cs' | ForEach-Object FullName
-& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$exe" "/win32icon:$icon" "/resource:$icon,AppIcon" "/resource:$logo,BrandLogo" "/resource:$alien,AlienIcon" @refs @files
+& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$exe" "/resource:$license,GPLLicense" @refs @files
 if($LASTEXITCODE -ne 0){throw "Build failed ($LASTEXITCODE)."}
+if(!$NoBranding){
+  $brand=Join-Path $build 'assets'
+  New-Item -ItemType Directory -Force $brand | Out-Null
+  foreach($asset in @('app.ico','logo.png','alien.png')){
+    $from=Join-Path $root "assets\$asset"
+    if(Test-Path -LiteralPath $from){Copy-Item -LiteralPath $from -Destination $brand -Force}
+  }
+}
+Copy-Item -LiteralPath $license,(Join-Path $root 'NOTICE.md') -Destination $build -Force
 Write-Host "Built $exe"
 if($Test -or $GuiTests){
   $results=Join-Path $build ('t-'+[Guid]::NewGuid().ToString('N').Substring(0,8))
