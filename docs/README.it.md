@@ -7,6 +7,7 @@ Editor indipendente dei comandi di Elite Dangerous per Windows x64.
 - Rilevamento DirectInput, monitor di pulsanti, POV e assi.
 - Assegnazione con un clic, anteprima zone morte, segnalazione sovrapposizioni.
 - Cerca binding con navigazione al comando e allo slot.
+- Seleziona un comando e premi **Scambia primario / secondario** per invertire le assegnazioni (modificatori inclusi), anche se uno slot è vuoto. Salva il preset per rendere permanente la modifica. Non disponibile per gli assi analogici.
 - Creazione, salvataggio, migrazione, integrazione e backup dei preset.
 - Rilevamento Steam/Epic/Frontier, supporto Live e Legacy.
 - Attivazione manuale e automatica dei preset, con verifica del file di selezione.

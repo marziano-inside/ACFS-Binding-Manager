@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.3
+- Swap primary and secondary assignments directly from the right-hand editor.
+- Preserve the full binding payload, including modifiers and directional axis inputs; move a binding into an empty slot.
+- Refresh the editor and Bind Finder immediately; save explicitly to persist.
+- Localized controls and regression tests in the existing test suites.
+
 ## 0.7.2
 - GPL-3.0-only licensing, license dialog and separate optional branding resources.
 - Original manual text CC BY-SA 4.0; separate branding notice.

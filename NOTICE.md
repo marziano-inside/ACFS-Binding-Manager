@@ -4,7 +4,7 @@
 
 The original program source, build scripts and tests are licensed under the GNU General Public License, version 3 only (SPDX: GPL-3.0-only). See [LICENSE](LICENSE). The same license applies to the compiled program. Copyright notices must be retained. No warranty is provided, subject to applicable law.
 
-The project is maintained by Alto Comando Flotta Stellare (ACFS). For the corresponding source of release 0.7.2, see https://github.com/marziano-inside/ACFS-Binding-Manager (release tag v0.7.2 when published). The distribution package also contains the corresponding source of the program.
+The project is maintained by Alto Comando Flotta Stellare (ACFS). For corresponding source of each release, see its version tag at https://github.com/marziano-inside/ACFS-Binding-Manager/releases. The distribution package also contains the corresponding source of the program.
 
 ## Documentation and visual identity
 

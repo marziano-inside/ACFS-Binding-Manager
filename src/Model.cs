@@ -25,6 +25,23 @@ namespace EliteBindingManager {
   public static IEnumerable<XmlElement> Slots(XmlElement n) {return n.ChildNodes.OfType<XmlElement>().Where(x=>x.Name=="Primary"||x.Name=="Secondary"||x.Name=="Binding");}
   public static XmlElement Slot(XmlElement n,string name) {return n[name];}
   public static bool Bound(XmlElement n) {return n!=null&&n.GetAttribute("Device")!=""&&n.GetAttribute("Device")!="{NoDevice}"&&n.GetAttribute("Key")!="";}
+  // Move complete slot payloads, not just device and key. Keep the two slot names and positions.
+  public static bool CanSwapBindings(XmlElement action) {
+   return action!=null&&action["Binding"]==null&&action["Primary"]!=null&&action["Secondary"]!=null&&(Bound(action["Primary"])||Bound(action["Secondary"]));
+  }
+  static XmlElement CopySlotAs(XmlElement source,string name) {
+   var copy=source.OwnerDocument.CreateElement(name);
+   foreach(XmlAttribute attr in source.Attributes)copy.Attributes.Append((XmlAttribute)attr.CloneNode(true));
+   foreach(XmlNode child in source.ChildNodes)copy.AppendChild(child.CloneNode(true));
+   return copy;
+  }
+  public static bool SwapBindings(XmlElement action) {
+   if(!CanSwapBindings(action))return false;
+   var primary=action["Primary"];var secondary=action["Secondary"];
+   var newPrimary=CopySlotAs(secondary,"Primary");var newSecondary=CopySlotAs(primary,"Secondary");
+   action.ReplaceChild(newPrimary,primary);action.ReplaceChild(newSecondary,secondary);
+   return true;
+  }
   public static string Describe(XmlElement n) {
    if(!Bound(n))return "—";
    var keys=n.ChildNodes.OfType<XmlElement>().Where(x=>x.Name=="Modifier").Select(x=>x.GetAttribute("Device")+":"+x.GetAttribute("Key")).ToList();

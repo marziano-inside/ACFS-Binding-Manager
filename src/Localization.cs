@@ -5,6 +5,10 @@ namespace EliteBindingManager {
  public static class L {
  public static string Language="it";
  static readonly Dictionary<string,string[]> Map=new Dictionary<string,string[]>{
+{"Swap primary / secondary",new[]{"Scambia primario / secondario","Primär / Sekundär tauschen"}},
+{"Exchange both assignments, including modifiers. Save the preset to keep the change.",new[]{"Scambia entrambe le assegnazioni, modificatori inclusi. Salva il preset per conservare la modifica.","Beide Belegungen einschließlich Modifikatoren tauschen. Profil speichern, um die Änderung zu behalten."}},
+{"Apply pending slot edits first, or reselect the command to discard them.",new[]{"Applica prima le modifiche in sospeso allo slot, oppure seleziona di nuovo il comando per annullarle.","Zuerst ausstehende Änderungen übernehmen oder die Steuerung erneut auswählen, um sie zu verwerfen."}},
+{"Primary and secondary swapped in memory. Save preset to write the file.",new[]{"Primario e secondario scambiati in memoria. Salva il preset per scrivere il file.","Primär- und Sekundärbelegung im Speicher getauscht. Profil speichern, um die Datei zu schreiben."}},
 {"License and credits",new[]{"Licenza e crediti","Lizenz und Hinweise"}},
 {"Software without warranty to the extent permitted by law. ACFS branding and third-party material are excluded from the GPL. Manual text: CC BY-SA 4.0; see NOTICE.md.",new[]{"Software senza garanzia nei limiti di legge. Identità ACFS e materiali di terzi esclusi dalla GPL. Testo del manuale CC BY-SA 4.0; vedi NOTICE.md.","Software ohne Gewährleistung im gesetzlich zulässigen Rahmen. ACFS-Identität und Drittmaterial sind von der GPL ausgenommen. Anleitungstext CC BY-SA 4.0; siehe NOTICE.md."}},
 {"Legacy selection file updated.",new[]{"File di selezione Legacy aggiornato.","Legacy-Auswahldatei aktualisiert."}},

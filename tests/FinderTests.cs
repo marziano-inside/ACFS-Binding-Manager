@@ -18,7 +18,7 @@ class FinderTests {
   var xml=new XmlDocument();xml.LoadXml(@"<Root PresetName='Demo Finder' MajorVersion='4' MinorVersion='2'>
    <UI_Select><Primary Device='DEMO0001' Key='Joy_7'/><Secondary Device='Keyboard' Key='Key_E'/></UI_Select>
    <PrimaryFire><Primary Device='DEMO0001' Key='Joy_7'/><Secondary Device='DEMO0002' Key='Joy_7'/></PrimaryFire>
-   <HumanoidPrimaryInteractButton><Primary Device='Keyboard' Key='Key_Q'><Modifier Device='DEMO0001' Key='Joy_7'/></Primary></HumanoidPrimaryInteractButton>
+   <HumanoidPrimaryInteractButton><Primary Device='Keyboard' Key='Key_Q'><Modifier Device='DEMO0001' Key='Joy_7'/></Primary><Secondary Device='{NoDevice}' Key=''/></HumanoidPrimaryInteractButton>
    <BuggyPrimaryFireButton><Primary Device='1234ABCD' Key='Joy_7'/></BuggyPrimaryFireButton>
    <YawAxisRaw><Binding Device='DEMO0001' Key='Joy_RZAxis'/></YawAxisRaw>
    <CycleNextPanel><Primary Device='DEMO0001' Key='Pos_Joy_RZAxis'/></CycleNextPanel>
@@ -82,7 +82,16 @@ class FinderTests {
    var modifier=BindFinder.Find(loaded,new[]{"DEMO0001"},"Joy_7",false).Single(m=>m.Modifier);
    mainType.GetMethod("NavigateToBindMatch",flags).Invoke(f,new object[]{modifier});
    Check(Convert.ToString(slot.SelectedItem)=="Primary"&&object.ReferenceEquals(nav.SelectedNode.Tag,modifier.Action)&&((TextBox)mainType.GetField("mods",flags).GetValue(f)).Text.Contains("DEMO0001:Joy_7"),"modifier opens its owning binding and modifier editor");
-   Check(loaded.Doc.OuterXml==original,"all navigation remains read-only");f.Close();
+   Check(loaded.Doc.OuterXml==original,"all navigation remains read-only");
+   var swap=(Button)mainType.GetField("swapBindings",flags).GetValue(f);
+   Check(swap.Enabled&&swap.Text=="Scambia primario / secondario","swap enabled and localized for selected digital command");
+   string oldPrimary=modifier.Action["Primary"].OuterXml,oldSecondary=modifier.Action["Secondary"].OuterXml;
+   string diskBefore=File.ReadAllText(file);swap.PerformClick();Application.DoEvents();
+   Check(Profile.Describe(modifier.Action["Secondary"]).Contains("Joy_7")&&Convert.ToString(grid.CurrentRow.Cells[3].Value)==Profile.Describe(modifier.Action["Secondary"]),"swap button moves modifier and refreshes grid");
+   Check((bool)mainType.GetField("dirty",flags).GetValue(f)&&File.ReadAllText(file)==diskBefore,"swap marks profile dirty without touching disk");
+   swap.PerformClick();Application.DoEvents();Check(modifier.Action["Primary"].OuterXml==oldPrimary&&modifier.Action["Secondary"].OuterXml==oldSecondary,"second click restores original slots");
+   mainType.GetMethod("NavigateToBindMatch",flags).Invoke(f,new object[]{axis});Check(!swap.Enabled,"swap disabled for analog axis");
+   mainType.GetField("dirty",flags).SetValue(f,false);f.Close();
   }
  }
 }

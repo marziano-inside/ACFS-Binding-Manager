@@ -14,6 +14,7 @@ ACFS Binding Manager edits game binding profiles directly, helping pilots manage
 
 - Detect DirectInput devices and monitor buttons, hats and axes.
 - Assign controls in one click; manage primary, secondary and axis slots.
+- Swap primary and secondary bindings in one click, including modifiers. [What’s new in v0.7.3](docs/releases/v0.7.3.md).
 - Preview analog deadzones and report possible overlaps without blocking assignments.
 - Find every use of a physical input and navigate to the exact command and slot.
 - Create named presets, migrate devices, merge empty bindings, and save backups.
@@ -42,7 +43,7 @@ The executable is written to `build/`. Portable automated tests use synthetic fi
 
 ## Status
 
-Initial private repository baseline: **0.7.2**. See [CHANGELOG](CHANGELOG.md). Report bugs and ideas using Issues. The software (code, build scripts, tests and executable) is licensed under [GPL-3.0-only](LICENSE). Original manual text is CC BY-SA 4.0. ACFS branding and third-party material are excluded; see [NOTICE](NOTICE.md). Run ` .\Build.ps1 -NoBranding -Test` to build and test without optional artwork.
+Current version: **0.7.3**. See [CHANGELOG](CHANGELOG.md). Report bugs and ideas using Issues. The software (code, build scripts, tests and executable) is licensed under [GPL-3.0-only](LICENSE). Original manual text is CC BY-SA 4.0. ACFS branding and third-party material are excluded; see [NOTICE](NOTICE.md). Run ` .\Build.ps1 -NoBranding -Test` to build and test without optional artwork.
 
 Independent community project, not affiliated with Frontier Developments. Elite Dangerous is the property of its respective rights holders.
 

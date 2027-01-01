@@ -7,6 +7,7 @@ Unabhängiger Editor für Elite-Dangerous-Steuerungsprofile unter Windows x64.
 - DirectInput-Geräte erkennen; Tasten, Coolie-Hats und Achsen überwachen.
 - Belegung per Klick, Totzonen-Vorschau und Konflikthinweise.
 - Belegungssuche mit Navigation zur konkreten Steuerung.
+- Steuerung auswählen und **Primär / Sekundär tauschen** anklicken: Beide Belegungen samt Modifikatoren werden getauscht, auch wenn ein Platz leer ist. Profil speichern, um die Änderung zu behalten. Nicht für analoge Achsen verfügbar.
 - Profile erstellen, speichern, migrieren, ergänzen und sichern.
 - Steam/Epic/Frontier erkennen; Live und Legacy getrennt behandeln.
 - Manuelle und automatische Aktivierung mit Prüfung der Auswahldatei.
