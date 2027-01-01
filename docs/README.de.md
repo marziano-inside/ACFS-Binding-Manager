@@ -19,7 +19,7 @@ Das Paket aus Releases herunterladen, entpacken und ACFSBindingManager.exe start
 
 ## Entwicklung
 
-` .\Build.ps1 -Test` erstellt das Programm und führt portable Tests mit synthetischen Daten aus. ` .\Build.ps1 -GuiTests` erfordert einen interaktiven Windows-Desktop. Fehler und Vorschläge über Issues melden; keine privaten Dateien hochladen. Software GPL-3.0-only ([Lizenztext](../LICENSE)); ursprünglicher Anleitungstext CC BY-SA 4.0. ACFS-Identität und Drittmaterial ausgenommen, siehe [NOTICE](../NOTICE.md). Neutraler Build: ` .\Build.ps1 -NoBranding -Test`. Unabhängiges Projekt, nicht mit Frontier Developments verbunden.
+` .\Build.ps1 -Test` erstellt das Programm und führt portable Tests mit synthetischen Daten aus. ` .\Build.ps1 -GuiTests` erfordert einen interaktiven Windows-Desktop. Fehler und Vorschläge über Issues melden; keine privaten Dateien hochladen. Software GPL-3.0-only ([Lizenztext](../LICENSE)); ursprünglicher Anleitungstext CC BY-SA 4.0. ACFS-Identität und Drittmaterial ausgenommen, siehe [NOTICE](../NOTICE.md). Der Standard-Build enthält das ACFS-Logo und die Symbole direkt in der EXE. Eigener neutraler Build: ` .\Build.ps1 -NoBranding -Test`. Unabhängiges Projekt, nicht mit Frontier Developments verbunden.
 
 ## Über Alto Comando Flotta Stellare
 

@@ -9,6 +9,14 @@ using EliteBindingManager;
 class CoreTests {
  static void Check(bool ok,string msg){if(!ok)throw new Exception(msg);Console.WriteLine("OK "+msg);}
  static void Main(string[] args){
+  var assembly=typeof(Profile).Assembly;bool branded=args.Length>2&&args[2]=="branded";
+  var resources=assembly.GetManifestResourceNames();
+  Check(new[]{"BrandLogo","AlienIcon","BrandAppIcon"}.All(n=>resources.Contains(n)==branded),"default build embeds branding; neutral build omits it");
+  if(branded){
+   foreach(string name in new[]{"BrandLogo","AlienIcon"})using(var stream=assembly.GetManifestResourceStream(name))using(var image=System.Drawing.Image.FromStream(stream))Check(image.Width>0&&image.Height>0,"valid embedded "+name);
+   using(var stream=assembly.GetManifestResourceStream("BrandAppIcon"))using(var icon=new System.Drawing.Icon(stream))Check(icon.Width>0&&icon.Height>0,"valid embedded window icon");
+   using(var icon=System.Drawing.Icon.ExtractAssociatedIcon(assembly.Location))Check(icon!=null&&icon.Width>0,"native executable icon available");
+  }
   string folder=Path.Combine(args[1],"core");Directory.CreateDirectory(folder);
   var source=Profile.Load(args[0]);string before=source.Doc.OuterXml;
   var p=PresetManager.CreateCopy(source,folder,null,"Test HOTAS");

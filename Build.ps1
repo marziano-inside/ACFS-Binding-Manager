@@ -11,16 +11,18 @@ $exe=Join-Path $build 'ACFSBindingManager.exe'
 $license=Join-Path $root 'LICENSE'
 $refs=@('/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.Xml.dll','/r:System.Core.dll','/r:System.Web.Extensions.dll')
 $files=Get-ChildItem (Join-Path $root 'src') -Filter '*.cs' | ForEach-Object FullName
-& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$exe" "/resource:$license,GPLLicense" @refs @files
-if($LASTEXITCODE -ne 0){throw "Build failed ($LASTEXITCODE)."}
+$branding=@()
 if(!$NoBranding){
-  $brand=Join-Path $build 'assets'
-  New-Item -ItemType Directory -Force $brand | Out-Null
-  foreach($asset in @('app.ico','logo.png','alien.png')){
-    $from=Join-Path $root "assets\$asset"
-    if(Test-Path -LiteralPath $from){Copy-Item -LiteralPath $from -Destination $brand -Force}
+  $icon=Join-Path $root 'assets/app.ico'
+  $logo=Join-Path $root 'assets/logo.png'
+  $alien=Join-Path $root 'assets/alien.png'
+  foreach($asset in @($icon,$logo,$alien)){
+    if(!(Test-Path -LiteralPath $asset -PathType Leaf)){throw "Required ACFS branding resource missing: $asset. Use -NoBranding only for a neutral build."}
   }
+  $branding=@("/win32icon:$icon","/resource:$icon,BrandAppIcon","/resource:$logo,BrandLogo","/resource:$alien,AlienIcon")
 }
+& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$exe" "/resource:$license,GPLLicense" @branding @refs @files
+if($LASTEXITCODE -ne 0){throw "Build failed ($LASTEXITCODE)."}
 Copy-Item -LiteralPath $license,(Join-Path $root 'NOTICE.md') -Destination $build -Force
 Write-Host "Built $exe"
 if($Test -or $GuiTests){
@@ -35,7 +37,7 @@ if($Test -or $GuiTests){
     & $csc /nologo /target:exe /platform:x64 "/out:$testExe" "/r:$exe" @refs (Join-Path $root "tests\$name.cs")
     if($LASTEXITCODE -ne 0){throw "$name compilation failed."}
     switch($name){
-      CoreTests { & $testExe $demo $results }
+      CoreTests { & $testExe $demo $results $(if($NoBranding){"neutral"}else{"branded"}) }
       DiscoveryTests { & $testExe $results $factory }
       ActivationTests { & $testExe $demo $results }
       FinderTests { & $testExe $results }

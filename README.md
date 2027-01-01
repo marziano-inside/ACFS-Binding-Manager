@@ -39,11 +39,11 @@ From PowerShell on Windows:
 .\Build.ps1 -GuiTests
 ```
 
-The executable is written to `build/`. Portable automated tests use synthetic fixtures and do not require the game or hardware. GUI tests require an interactive Windows desktop. Do not use personal binding files as test fixtures.
+The executable is written to `build/` and embeds the ACFS logo, application icon and Marziano Mode icon by default. No external graphics are required at runtime. Portable automated tests use synthetic fixtures and do not require the game or hardware. GUI tests require an interactive Windows desktop. Do not use personal binding files as test fixtures.
 
 ## Status
 
-Current version: **0.7.3**. See [CHANGELOG](CHANGELOG.md). Report bugs and ideas using Issues. The software (code, build scripts, tests and executable) is licensed under [GPL-3.0-only](LICENSE). Original manual text is CC BY-SA 4.0. ACFS branding and third-party material are excluded; see [NOTICE](NOTICE.md). Run ` .\Build.ps1 -NoBranding -Test` to build and test without optional artwork.
+Current version: **0.7.3**. See [CHANGELOG](CHANGELOG.md). Report bugs and ideas using Issues. The software (code, build scripts, tests and executable) is licensed under [GPL-3.0-only](LICENSE). Original manual text is CC BY-SA 4.0. ACFS branding and third-party material are excluded; see [NOTICE](NOTICE.md). Run ` .\Build.ps1 -NoBranding -Test` to compile and test a neutral edition yourself.
 
 Independent community project, not affiliated with Frontier Developments. Elite Dangerous is the property of its respective rights holders.
 

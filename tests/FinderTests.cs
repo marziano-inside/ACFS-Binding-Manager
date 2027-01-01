@@ -56,6 +56,11 @@ class FinderTests {
   string file=Path.Combine(args[0],"DemoFinder-"+Guid.NewGuid().ToString("N")+".binds");xml.Save(file);
   using(var f=new MainForm(file,args[0],new AppSettings{Language="it"})){
    f.Show();Application.DoEvents();var mainType=typeof(MainForm);
+   bool hasBrand=mainType.Assembly.GetManifestResourceNames().Contains("BrandLogo");
+   var logo=f.Controls.Find("SquadronLogo",true).OfType<PictureBox>().Single();
+   Check((logo.Image!=null)==hasBrand,"window logo matches compiled branding");
+   var alien=(Button)mainType.GetField("alienButton",flags).GetValue(f);
+   Check((alien.Image!=null)==hasBrand,"Marziano icon matches compiled branding");
    var loaded=(Profile)mainType.GetField("profile",flags).GetValue(f);
    var nav=(TreeView)mainType.GetField("navigation",flags).GetValue(f);
    var grid=(DataGridView)mainType.GetField("grid",flags).GetValue(f);

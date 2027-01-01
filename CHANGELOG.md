@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.7.3
+- ACFS logo and icons embedded by default, including the native Windows executable icon; neutral build remains available from source.
 - Swap primary and secondary assignments directly from the right-hand editor.
 - Preserve the full binding payload, including modifiers and directional axis inputs; move a binding into an empty slot.
 - Refresh the editor and Bind Finder immediately; save explicitly to persist.
